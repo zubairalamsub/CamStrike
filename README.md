@@ -40,7 +40,7 @@ The included model runs at 512 × 288, which is about 2.8 times less work than t
 2. On each phone, enable **Developer options ▸ USB debugging**, connect it by USB and run:
 
 ```powershell
-adb install -r D:\PS\CamStrike\Builds\CamStrike.apk
+adb install -r Builds/CamStrike.apk
 ```
 
 3. Put both phones on the same Wi-Fi, or turn on one phone's hotspot and connect the other to it.
