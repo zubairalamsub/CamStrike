@@ -12,7 +12,7 @@ Two players, two Android phones on the same Wi-Fi or hotspot. You look through t
 
 1. Install **Unity Hub** from https://unity.com/download.
 2. In Hub, under **Installs**, add **Unity 6 LTS** (6000.0.x) with **Android Build Support**. Tick both **OpenJDK** and **Android SDK & NDK Tools**.
-3. In Hub, open **Projects ▸ Add ▸ Add project from disk** and pick `D:\PS\CamStrike`. The first import downloads packages and takes a few minutes.
+3. In Hub, open **Projects ▸ Add ▸ Add project from disk** and pick the folder you cloned. The first import downloads packages and takes a few minutes.
    - If Package Manager says a version in `Packages/manifest.json` can't be found, open **Window ▸ Package Manager** and install the latest *Netcode for GameObjects* and *Inference Engine* (`com.unity.ai.inference`).
 
 ## 2. Add the person-detection model (required for hits)
@@ -97,3 +97,11 @@ adb install -r D:\PS\CamStrike\Builds\CamStrike.apk
 Play only with people who agreed to play, in an open space, and aim only at the other player. Don't use props that look like real guns.
 
 **Fonts:** Oswald and Inter, both under the SIL Open Font License. The licences are in `Assets/Resources/Fonts/`.
+
+## Licence
+
+CamStrike, two-player camera laser tag. Copyright (C) 2026 Zubair Alam.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License, version 3, as published by the Free Software Foundation. It comes with no warranty. The full text is in [LICENSE](LICENSE). If you share a changed version, you must share its source under the same licence.
+
+Other people's work in this repository is listed in [THIRD-PARTY.md](THIRD-PARTY.md). The code, graphics and sounds were made with the help of an AI assistant.
