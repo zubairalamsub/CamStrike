@@ -47,3 +47,8 @@ Camera pictures are used on your phone to find people. The game does not save th
 **Play safely**
 
 Play only with people who agreed to it, in an open and safe place. Watch where you walk. Stay away from roads, stairs, water and crowds. Never aim at strangers, and never use props that look like real guns.
+
+
+**Source code**
+
+CamStrike is free software under the GNU AGPL-3.0 licence. The full source code and credits are at https://github.com/zubairalamsub/CamStrike.
