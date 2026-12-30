@@ -78,6 +78,7 @@ namespace CamStrike
             yield return Shot("01-menu");
             ui.Show<SafetyUI>(); yield return new WaitForSeconds(0.4f); yield return Shot("02-safety");
             ui.Show<SettingsUI>(); yield return new WaitForSeconds(0.4f); yield return Shot("03-settings");
+            ui.Show<LicenceUI>(); yield return new WaitForSeconds(0.4f); yield return Shot("03-licences");
             game.Discovery.enabled = false;
             for (int w = 0; w < 4; w++)
             {

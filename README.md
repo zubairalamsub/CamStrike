@@ -43,6 +43,8 @@ The included model runs at 512 × 288, which is about 2.8 times less work than t
 adb install -r Builds/CamStrike.apk
 ```
 
+   This file is signed with a test key. To share the game, run `Tools/sign_release.ps1` instead: it signs a copy with your own key as `Builds/CamStrike-release.apk`. A phone that has the test version must uninstall it first.
+
 3. Put both phones on the same Wi-Fi, or turn on one phone's hotspot and connect the other to it.
 4. On phone A, tap **Host game**. On phone B, tap **Join game**, and A's game appears in the list.
    - If it doesn't appear, type the IP shown in A's lobby and tap **CONNECT**.

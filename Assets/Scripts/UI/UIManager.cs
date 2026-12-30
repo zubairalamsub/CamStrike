@@ -62,6 +62,7 @@ namespace CamStrike
             Add<HudUI>();
             Add<ResultsUI>();
             Add<SettingsUI>();
+            Add<LicenceUI>();
             Add<LoadoutUI>();
 
             toastPlate = UIFactory.Plate(canvas.transform, "Toast", new Color(0.055f, 0.067f, 0.078f, 0.94f));
@@ -167,7 +168,7 @@ namespace CamStrike
         void OnMatchState()
         {
             if (!InSession) return;
-            if (current is SettingsUI) return; // stay in settings; Back() returns to the right page
+            if (current is SettingsUI || current is LicenceUI) return; // stay in settings; Back() returns to the right page
             Route();
         }
 

@@ -30,6 +30,9 @@ namespace CamStrike
                 Haptics.Vibrate(60);
             });
             boxes = ToggleRow(play, "Frame people in view", () => SoundSettings.ShowBoxes = !SoundSettings.ShowBoxes);
+
+            var licences = UIFactory.Button(play.parent, "Licences and source code", () => UI.Show<LicenceUI>(), UIFactory.Look.Quiet, 38);
+            UIFactory.Place((RectTransform)licences.transform, new Vector2(0, 0), new Vector2(52, 44), new Vector2(620, 100));
         }
 
         RectTransform Section(string title, float from, float to, float padLeft, float padRight)

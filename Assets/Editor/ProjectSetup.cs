@@ -180,8 +180,8 @@ namespace CamStrike.EditorTools
             PlayerSettings.companyName = "CamStrike";
             PlayerSettings.productName = "CamStrike";
             PlayerSettings.SetApplicationIdentifier(android, "com.camstrike.game");
-            PlayerSettings.bundleVersion = "0.5.0";
-            PlayerSettings.Android.bundleVersionCode = 5;
+            PlayerSettings.bundleVersion = "0.5.1";
+            PlayerSettings.Android.bundleVersionCode = 6;
             PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
