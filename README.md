@@ -76,6 +76,7 @@ adb install -r D:\PS\CamStrike\Builds\CamStrike.apk
 | Colours, fonts, buttons / drawn icons | `Assets/Scripts/Core/UIFactory.cs`, `Assets/Scripts/UI/Art.cs` |
 | 3D weapon models / their animations | `Assets/Scripts/Guns/GunModels.cs`, `Assets/Scripts/Guns/GunView.cs` |
 | Measure aim accuracy on a PC with a pretend moving phone | `CamStrikePreview.exe -aim <photo of a person>` (results in the log, `[Aim]`) |
+| Record and edit the trailer on a PC | `CamStrikePreview.exe -trailer <folder> -fps 60 -screen-width 1920 -screen-height 1080 -screen-fullscreen 0 -popupwindow`, then `python Tools/make_trailer.py <folder> trailer.mp4` |
 | Look at every screen on a PC, without a phone or webcam | `ProjectSetup.BatchPreview`, then `CamStrikePreview.exe -tour <folder>` |
 
 - **Network:** the host phone is the referee. The other phone sends "I fired weapon X, N pellets hit the body, M hit the head". The host checks fire rate and that both players are alive, applies damage and sends back state 5 times a second. Game traffic uses port 7777 (UDP).

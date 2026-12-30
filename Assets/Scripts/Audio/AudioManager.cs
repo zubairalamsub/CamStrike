@@ -20,6 +20,11 @@ namespace CamStrike
         AudioSource heartbeat;
         readonly Dictionary<string, Takes> takes = new Dictionary<string, Takes>();
 
+#if UNITY_STANDALONE
+        /// <summary>For the trailer recorder: clip name, volume, pitch, delay in seconds.</summary>
+        public static System.Action<string, float, float, float> Played;
+#endif
+
         void Awake()
         {
             Instance = this;
@@ -102,6 +107,9 @@ namespace CamStrike
             v.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
             v.volume = SoundSettings.SfxVolume * volume;
             if (delay > 0f) v.PlayDelayed(delay); else v.Play();
+#if UNITY_STANDALONE
+            Played?.Invoke(clip.name, volume, v.pitch, delay);
+#endif
         }
 
         /// <summary>A silent voice if there is one, otherwise the one that has been going longest.</summary>

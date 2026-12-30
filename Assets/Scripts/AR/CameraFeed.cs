@@ -139,8 +139,8 @@ namespace CamStrike
         void UpdateHurt()
         {
             if (view == null) return;
-            drain = Mathf.MoveTowards(drain, Drain, Time.unscaledDeltaTime * 1.6f);
-            jolt = Mathf.MoveTowards(jolt, 0f, Time.unscaledDeltaTime * 2.6f);
+            drain = Mathf.MoveTowards(drain, Drain, Time.deltaTime * 1.6f);
+            jolt = Mathf.MoveTowards(jolt, 0f, Time.deltaTime * 2.6f);
             if (drain <= 0f && jolt <= 0f)
             {
                 if (hurt != null && view.material == hurt) view.material = null;
@@ -164,10 +164,10 @@ namespace CamStrike
             PictureTime = arrived;
 
             UpdateHurt();
-            zoom = Mathf.Lerp(zoom, targetZoom, 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime));
+            zoom = Mathf.Lerp(zoom, targetZoom, 1f - Mathf.Exp(-14f * Time.deltaTime));
             if (Mathf.Abs(zoom - targetZoom) < 0.01f) zoom = targetZoom;
 
-            shakeAmount = Mathf.MoveTowards(shakeAmount, 0f, 120f * Time.unscaledDeltaTime);
+            shakeAmount = Mathf.MoveTowards(shakeAmount, 0f, 120f * Time.deltaTime);
             shake = shakeAmount > 0.1f ? Random.insideUnitCircle * shakeAmount : Vector2.zero;
 
 #if UNITY_STANDALONE || UNITY_EDITOR

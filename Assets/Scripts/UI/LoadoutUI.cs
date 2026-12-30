@@ -128,7 +128,7 @@ namespace CamStrike
         {
             foreach (var b in bars)
             {
-                b.Shown = Mathf.Lerp(b.Shown, b.Target, 1f - Mathf.Exp(-12f * Time.unscaledDeltaTime));
+                b.Shown = Mathf.Lerp(b.Shown, b.Target, 1f - Mathf.Exp(-12f * Time.deltaTime));
                 b.Fill.anchorMax = new Vector2(b.Shown, 1);
             }
         }

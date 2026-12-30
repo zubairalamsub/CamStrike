@@ -41,7 +41,7 @@ namespace CamStrike
         void Update()
         {
             if (Mathf.Approximately(scale, target)) return;
-            scale = Mathf.MoveTowards(scale, target, Time.unscaledDeltaTime * 0.9f);
+            scale = Mathf.MoveTowards(scale, target, Time.deltaTime * 0.9f);
             transform.localScale = Vector3.one * scale;
         }
     }
@@ -115,7 +115,7 @@ namespace CamStrike
         {
             float to = on ? 1f : 0f;
             if (Mathf.Approximately(at, to)) return;
-            at = Mathf.MoveTowards(at, to, Time.unscaledDeltaTime * 7f);
+            at = Mathf.MoveTowards(at, to, Time.deltaTime * 7f);
             Draw();
         }
 

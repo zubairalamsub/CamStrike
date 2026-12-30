@@ -169,8 +169,8 @@ namespace CamStrike
             float k = 220f / Mathf.Max(1, Screen.height);
             showYaw -= pixels.x * k;
             showPitch = Mathf.Clamp(showPitch + pixels.y * k * 0.6f, -35f, 35f);
-            yawVelocity = -pixels.x * k / Mathf.Max(0.005f, Time.unscaledDeltaTime);
-            lastTouch = Time.unscaledTime;
+            yawVelocity = -pixels.x * k / Mathf.Max(0.005f, Time.deltaTime);
+            lastTouch = Time.time;
         }
 
         void ShowRig(int index)
@@ -246,7 +246,7 @@ namespace CamStrike
             if (mode == Mode.Off) return;
             EnsureTexture();
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
-            if (mode == Mode.Showcase) UpdateShowcase(Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+            if (mode == Mode.Showcase) UpdateShowcase(Mathf.Min(Time.deltaTime, 0.05f));
             else UpdateHand(dt);
             UpdateEffects(dt);
         }
@@ -270,12 +270,12 @@ namespace CamStrike
             float ease = 1f - Mathf.Pow(1f - raise, 3f);
 
             // After a drag the gun coasts, then swings back to a slow sway around its best side.
-            float idle = Time.unscaledTime - lastTouch;
+            float idle = Time.time - lastTouch;
             showYaw += idle > 0.05f ? yawVelocity * dt : 0f;
             yawVelocity *= Mathf.Exp(-3f * dt);
             if (idle > 2.5f)
             {
-                float target = HomeYaw + Mathf.Sin(Time.unscaledTime * 0.45f) * 16f;
+                float target = HomeYaw + Mathf.Sin(Time.time * 0.45f) * 16f;
                 showYaw = Mathf.LerpAngle(showYaw, target, 1f - Mathf.Exp(-1.6f * dt));
                 showPitch = Mathf.Lerp(showPitch, 0f, 1f - Mathf.Exp(-1.6f * dt));
             }

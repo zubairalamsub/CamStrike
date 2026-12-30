@@ -127,7 +127,7 @@ namespace CamStrike
         void Update()
         {
             if (toastPlate.gameObject.activeSelf && Time.unscaledTime > toastUntil) toastPlate.gameObject.SetActive(false);
-            if (fade != null && fade.alpha < 1f) fade.alpha = Mathf.MoveTowards(fade.alpha, 1f, Time.unscaledDeltaTime * 7f);
+            if (fade != null && fade.alpha < 1f) fade.alpha = Mathf.MoveTowards(fade.alpha, 1f, Time.deltaTime * 7f);
         }
 
         /// <summary>Shows the safety notice once per launch, then continues.</summary>
